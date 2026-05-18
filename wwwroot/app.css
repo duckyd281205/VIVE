@@ -1,0 +1,334 @@
+:root {
+    --bg-main: #060b13;
+    --bg-panel: #0d1a2c;
+    --bg-header: #040810;
+    --bg-sidebar: #0a1422;
+    --border-color: #1a2f4c;
+    --text-main: #b0c4de;
+    --text-light: #ffffff;
+    --text-muted: #6b85a3;
+    --accent-blue: #007bff;
+    --accent-green: #00ff66;
+    --accent-red: #ff3333;
+    --accent-orange: #ff9900;
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    font-size: 12px; /* Smaller font for dense dashboard */
+    overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: #2a3f5c;
+    border-radius: 3px;
+}
+
+.hems-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.hems-header {
+    background-color: var(--bg-header);
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--border-color);
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-left h1 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin: 0;
+    font-weight: 600;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header-status-icons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.status-badge {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-red { background-color: rgba(255, 51, 51, 0.2); color: var(--accent-red); }
+.badge-orange { background-color: rgba(255, 153, 0, 0.2); color: var(--accent-orange); }
+.badge-blue { background-color: rgba(0, 123, 255, 0.2); color: #66b2ff; }
+
+.hems-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.hems-sidebar {
+    width: 180px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-item {
+    padding: 1rem;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--text-light);
+    border-left-color: var(--accent-blue);
+}
+
+.hems-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow-y: auto;
+}
+
+.dashboard-toolbar {
+    background-color: var(--bg-panel);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.plant-stats {
+    display: flex;
+    gap: 2rem;
+    font-size: 11px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    color: var(--text-muted);
+}
+
+.stat-value {
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.mode-auto {
+    color: var(--accent-orange);
+    font-weight: bold;
+}
+
+.btn-setpoints {
+    background-color: #2c3e50;
+    color: white;
+    border: 1px solid #455a64;
+    padding: 4px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-setpoints:hover {
+    background-color: #34495e;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    height: 100%;
+}
+
+.panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 600;
+    margin: 0;
+}
+
+.panel-body {
+    padding: 1rem;
+    flex: 1;
+    position: relative;
+    min-height: 200px;
+}
+
+.kpi-section {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.kpi-card {
+    background-color: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.kpi-value {
+    font-size: 24px;
+    color: var(--accent-green);
+    font-weight: 300;
+    margin: 0.5rem 0;
+}
+
+.pcs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+}
+
+.pcs-card {
+    background-color: #1a283c;
+    border: 1px solid #2a3f5c;
+    border-radius: 3px;
+    padding: 0.5rem;
+    font-size: 10px;
+}
+
+.pcs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.pcs-status-on { background-color: var(--accent-green); width: 8px; height: 8px; border-radius: 50%; }
+.pcs-status-off { background-color: var(--text-muted); width: 8px; height: 8px; border-radius: 50%; }
+
+.chart-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+.sankey-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    height: 100%;
+}
+
+.sankey-node {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--accent-blue);
+    padding: 1rem;
+    text-align: center;
+    z-index: 2;
+    min-width: 100px;
+}
+
+.sankey-line {
+    height: 40px;
+    background: linear-gradient(90deg, rgba(0,123,255,0.5) 0%, rgba(0,255,255,0.5) 100%);
+    flex: 1;
+    margin: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+/* Modal styling */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: white;
+    color: black;
+    border-radius: 4px;
+    width: 600px;
+    max-width: 90%;
+}
+.modal-header {
+    background-color: #1a3055;
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+.modal-body {
+    padding: 1rem;
+}
+.modal-footer {
+    padding: 1rem;
+    border-top: 1px solid #ddd;
+    text-align: right;
+}

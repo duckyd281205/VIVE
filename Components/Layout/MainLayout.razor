@@ -1,0 +1,195 @@
+@inherits LayoutComponentBase
+
+<div class="hems-layout">
+    <!-- Header -->
+    <header class="hems-header">
+        <div class="header-left">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/State_Emblem_of_India_%28Gold%29.svg/150px-State_Emblem_of_India_%28Gold%29.svg.png" alt="Logo" style="height: 30px;" />
+            <div>
+                <h1>BSPGCL</h1>
+                <div style="font-size: 9px; color: var(--text-muted);">185MW (AC) Solar + 254MWh BESS<br />Kajra, Lakhisarai, Bihar, India</div>
+            </div>
+            <div style="border-left: 1px solid var(--border-color); height: 30px; margin: 0 10px;"></div>
+            <h1>Hybrid Energy Management System</h1>
+        </div>
+        <div class="header-right">
+            <div style="text-align: right; line-height: 1.2;">
+                <div style="color: var(--text-muted); font-size: 10px;">11:50:00 AM</div>
+                <div style="color: var(--text-muted); font-size: 10px;">22-Apr-2026</div>
+            </div>
+            <div class="header-status-icons">
+                <span class="status-badge badge-red">0</span>
+                <span class="status-badge badge-orange">10</span>
+                <span class="status-badge badge-blue">0</span>
+                <span class="status-badge badge-blue">0</span>
+                <span class="status-badge badge-blue">10</span>
+            </div>
+            <div style="font-size: 10px; color: var(--text-muted); text-align: right; line-height: 1.2;">
+                Digital Energy Solutions<br />Power Transmission & Distribution
+            </div>
+            <div style="background-color: white; color: #040810; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px;">
+                NC
+            </div>
+        </div>
+    </header>
+
+    <div class="hems-main">
+        <!-- Sidebar -->
+        <aside class="hems-sidebar">
+            <NavLink class="nav-item" href="" Match="NavLinkMatch.All">
+                HEMSCONTROLLER
+            </NavLink>
+            <NavLink class="nav-item" href="ppc">
+                PPCCONTROLLER1
+            </NavLink>
+            <NavLink class="nav-item active" href="bess">
+                BESSCONTROLLER
+            </NavLink>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="hems-content">
+            <!-- Toolbar below header -->
+            <div class="dashboard-toolbar">
+                <div class="plant-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">P Set: <span class="stat-value">185.00 MW</span></span>
+                        <span class="stat-label">P Meas: <span class="stat-value">92.39 MW</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Q Set: <span class="stat-value">0.00 MVAr</span></span>
+                        <span class="stat-label">Q Meas: <span class="stat-value">37.58 MVAr</span></span>
+                    </div>
+                    <div style="border-left: 1px solid var(--border-color); height: 20px;"></div>
+                    <div class="stat-item" style="text-align: center;">
+                        <span class="stat-label">Plant Mode of Operation</span>
+                        <span class="mode-auto">Auto</span>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <!-- Status Indicators -->
+                    <div style="display: flex; gap: 1rem; color: var(--text-muted); font-size: 10px;">
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <i class="fa-solid fa-battery-full"></i> BESS <div class="pcs-status-on"></div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <i class="fa-solid fa-solar-panel"></i> Solar PV <div class="pcs-status-on"></div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <i class="fa-solid fa-bolt"></i> Inverter Available: <span style="color:white">62</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <i class="fa-solid fa-server"></i> BMS Status: <span style="color:white">41</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-setpoints" @onclick="ToggleSetpointsModal"><i class="fa-solid fa-sliders"></i> Setpoints</button>
+                    <button style="background: none; border: none; color: var(--accent-red); font-size: 1.2rem; cursor: pointer;">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+            </div>
+
+            @Body
+        </main>
+    </div>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+@if (isSetpointsModalOpen)
+{
+    <div class="modal-overlay">
+        <div class="modal-content" style="width: 800px; background-color: white; border-top: 4px solid #0055ff; border-radius: 4px;">
+            <div class="modal-header" style="padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eaeaea;">
+                <h3 style="margin: 0; font-size: 14px; font-weight: bold; color: #1a3055;">HEMS Setpoints</h3>
+                <i class="fa-solid fa-xmark" style="cursor: pointer; color: black;" @onclick="ToggleSetpointsModal"></i>
+            </div>
+            <div class="modal-body" style="color: black; display: flex; gap: 2rem; padding: 1.5rem;">
+                <!-- Column 1 -->
+                <div style="flex: 1;">
+                    <div style="font-weight: bold; margin-bottom: 1.5rem; font-size: 12px;">Mode of Operation</div>
+                    <div style="margin-bottom: 1rem;"><input type="radio" name="mode" /> Maintenance</div>
+                    <div style="margin-bottom: 1rem;"><input type="radio" name="mode" /> Manual</div>
+                    <div style="margin-bottom: 1rem;"><input type="radio" name="mode" checked /> Auto</div>
+                </div>
+                <!-- Column 2 -->
+                <div style="flex: 1;">
+                    <div style="font-weight: bold; margin-bottom: 1.5rem; font-size: 12px;">Power Dispatch Priority</div>
+                    <div style="margin-bottom: 1rem;"><input type="radio" name="priority" checked /> Active Power</div>
+                    <div style="margin-bottom: 1rem;"><input type="radio" name="priority" /> Reactive Power</div>
+                </div>
+                <!-- Column 3 -->
+                <div style="flex: 1;">
+                    <div style="font-weight: bold; margin-bottom: 1.5rem; font-size: 12px;">Control Mode</div>
+                    <select style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px;">
+                        <option>Direct Active Power Mode</option>
+                    </select>
+                </div>
+                <!-- Column 4 -->
+                <div style="flex: 1.5;">
+                    <div style="font-weight: bold; margin-bottom: 1.5rem; font-size: 12px;">Setpoint</div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 11px;">
+                        <span>Active Power Setpoint (MW) *</span>
+                        <input type="text" value="185.00" style="width: 80px; text-align: right; border: 1px solid #ccc; border-radius: 3px; padding: 4px;" />
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 11px;">
+                        <span>Reactive Power Setpoint (MVAr) *</span>
+                        <input type="text" style="width: 80px; border: 1px solid #ccc; border-radius: 3px; padding: 4px;" />
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 11px;">
+                        <span>Power Factor Setpoint</span>
+                        <div style="display: flex; gap: 5px;">
+                            <select style="width: 30px; border: 1px solid #ccc; border-radius: 3px; padding: 4px;"><option></option></select>
+                            <input type="text" value="0" style="width: 45px; text-align: right; border: 1px solid #ccc; border-radius: 3px; padding: 4px;" />
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 11px;">
+                        <span>SoC Setpoint</span>
+                        <input type="text" style="width: 80px; border: 1px solid #ccc; border-radius: 3px; padding: 4px;" />
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 11px;">
+                        <span>Voltage Setpoint (kV) *</span>
+                        <input type="text" value="0.00" style="width: 80px; text-align: right; border: 1px solid #ccc; border-radius: 3px; padding: 4px;" />
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
+                        <span>Frequency Droop</span>
+                        <div>Disable <i class="fa-solid fa-toggle-off" style="color: #ffcccc; font-size: 14px; vertical-align: middle;"></i> Enable</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-top: 1px solid #eaeaea;">
+                <div style="display: flex; gap: 1rem; font-size: 11px; align-items: center; color: black; font-weight: 500;">
+                    <div>Energy Time Shift Mode <i class="fa-solid fa-toggle-off" style="color: #ccc; font-size: 14px; vertical-align: middle;"></i></div>
+                    <div><input type="radio" checked style="vertical-align: middle;" /> Schedules</div>
+                    <div style="border-left: 1px solid #ccc; padding-left: 1rem;">Battery Priority Enable <i class="fa-solid fa-toggle-on" style="color: #0055ff; font-size: 14px; vertical-align: middle;"></i></div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button style="border: 1px solid #0055ff; background: white; color: #0055ff; padding: 6px 16px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;"><i class="fa-solid fa-arrow-rotate-right"></i> Reset</button>
+                    <button style="border: 1px solid #ccc; background: white; color: #555; padding: 6px 16px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;" @onclick="ToggleSetpointsModal"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                    <button style="border: none; background: #0055ff; color: white; padding: 6px 16px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;"><i class="fa-solid fa-floppy-disk"></i> Set</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool isSetpointsModalOpen = false;
+
+    private void ToggleSetpointsModal()
+    {
+        isSetpointsModalOpen = !isSetpointsModalOpen;
+    }
+}

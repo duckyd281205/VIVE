@@ -1,0 +1,189 @@
+@page "/"
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Plant Dashboard</PageTitle>
+
+<div class="dashboard-grid">
+    <!-- Row 1: Charts -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; grid-column: 1 / 2;">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Real Time Active Power of Plant</h3>
+                <div style="font-size: 10px; color: var(--text-muted);">
+                    Zoom: <span style="color:var(--text-light)">5 Min</span> | 1 Hour | 1 Day
+                    <i class="fa-solid fa-download" style="margin-left: 10px; cursor:pointer;"></i>
+                </div>
+            </div>
+            <div class="panel-body">
+                <canvas id="activePowerChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Real Time Reactive Power of Plant</h3>
+                <div style="font-size: 10px; color: var(--text-muted);">
+                    Zoom: <span style="color:var(--text-light)">5 Min</span> | 1 Hour | 1 Day
+                    <i class="fa-solid fa-download" style="margin-left: 10px; cursor:pointer;"></i>
+                </div>
+            </div>
+            <div class="panel-body">
+                <canvas id="reactivePowerChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right KPI Panel -->
+    <div class="kpi-section">
+        <div class="panel" style="flex: 1;">
+            <div class="panel-header">
+                <h3 class="panel-title">Real Time Key Measurements</h3>
+                <i class="fa-solid fa-expand" style="color: var(--text-muted); cursor:pointer;"></i>
+            </div>
+            <div class="panel-body" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; justify-content: space-around; text-align: center;">
+                    <div>
+                        <div style="font-size: 24px; color: var(--accent-green);">33.10</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Voltage (kV)</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; color: var(--accent-green);">0.97</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Power Factor</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <div style="font-size: 32px; color: var(--accent-green);">49.84</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">Frequency (Hz)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel" style="flex: 2;">
+            <div class="panel-header">
+                <h3 class="panel-title">Plant KPI</h3>
+            </div>
+            <div class="panel-body" style="overflow-y: auto; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                <div class="kpi-card">
+                    <div style="font-size: 10px; color: var(--text-muted); text-align: left;">Outgoing ABTMeter01</div>
+                    <div class="kpi-value">53.89 MW</div>
+                </div>
+                <div class="kpi-card">
+                    <div style="font-size: 10px; color: var(--text-muted); text-align: left;">Outgoing ABTMeter02</div>
+                    <div class="kpi-value">55.44 MW</div>
+                </div>
+                <div class="kpi-card">
+                    <div style="font-size: 10px; color: var(--text-muted); text-align: left;">ICR1 & ICR3</div>
+                    <div class="kpi-value">20.80 MW</div>
+                </div>
+                <div class="kpi-card">
+                    <div style="font-size: 10px; color: var(--text-muted); text-align: left;">ICR2 & ICR4</div>
+                    <div class="kpi-value">19.84 MW</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: Bottom Charts -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; grid-column: 1 / 2;">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Solar Capability</h3>
+                <i class="fa-solid fa-download" style="color: var(--text-muted); cursor:pointer;"></i>
+            </div>
+            <div class="panel-body">
+                <canvas id="solarChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel" style="display: flex; flex-direction: column; gap: 1rem; background: none; border: none;">
+            <div class="panel" style="flex: 1;">
+                <div class="panel-header">
+                    <h3 class="panel-title">BESS System Status</h3>
+                    <div style="font-size: 10px;">
+                        <span style="color:var(--text-light); background: #2c3e50; padding: 2px 6px; border-radius: 2px;">Real Time</span>
+                        <span style="color:var(--text-muted); margin-left: 5px;">Statistics</span>
+                    </div>
+                </div>
+                <div class="panel-body" style="min-height: 150px;">
+                    <canvas id="bessChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="panel" style="flex: 0.5;">
+                <div class="panel-header">
+                    <h3 class="panel-title">Key Alerts</h3>
+                </div>
+                <div class="panel-body" style="display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 10px;">
+                    No active alerts
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Task.Delay(100); // Wait for canvas to be ready
+
+            // Mock Data Generator
+            var labels = Enumerable.Range(0, 50).Select(i => $"11:{30 + i} AM").ToArray();
+            var activePowerData = Enumerable.Range(0, 50).Select(i => 90 + Math.Sin(i * 0.2) * 5 + Random.Shared.NextDouble() * 2).ToArray();
+            var reactivePowerData = Enumerable.Range(0, 50).Select(i => Math.Cos(i * 0.1) * 2).ToArray();
+            var solarData = Enumerable.Range(0, 50).Select(i => 159 + Math.Sin(i * 0.3) * 2 + Random.Shared.NextDouble() * 1.5).ToArray();
+            
+            // Active Power Chart
+            await JSRuntime.InvokeVoidAsync("renderChart", "activePowerChart", "line", new {
+                labels = labels,
+                datasets = new[] {
+                    new { label = "Active Power Setpoint (MW)", data = Enumerable.Repeat(100.0, 50).ToArray(), borderColor = "#0055ff", borderWidth = 1.0, pointRadius = 0, tension = 0.0 },
+                    new { label = "PPC01_ActivePower_Meas (MW)", data = activePowerData, borderColor = "#00ffff", borderWidth = 2.0, pointRadius = 0, tension = 0.4 }
+                }
+            }, new {
+                plugins = new { legend = new { position = "bottom", labels = new { boxWidth = 10 } } },
+                scales = new { y = new { min = 0, max = 150, grid = new { color = "#1a2f4c" } }, x = new { grid = new { display = false } } }
+            });
+
+            // Reactive Power Chart
+            await JSRuntime.InvokeVoidAsync("renderChart", "reactivePowerChart", "line", new {
+                labels = labels,
+                datasets = new[] {
+                    new { label = "Reactive Power Setpoint (MVAr)", data = Enumerable.Repeat(0.0, 50).ToArray(), borderColor = "#0055ff", borderWidth = 1.0, pointRadius = 0, tension = 0.0 },
+                    new { label = "Reactive Power Meas (MVAr)", data = reactivePowerData, borderColor = "#00ffff", borderWidth = 2.0, pointRadius = 0, tension = 0.4 }
+                }
+            }, new {
+                plugins = new { legend = new { position = "bottom", labels = new { boxWidth = 10 } } },
+                scales = new { y = new { min = -100, max = 100, grid = new { color = "#1a2f4c" } }, x = new { grid = new { display = false } } }
+            });
+
+            // Solar Capability Chart
+            await JSRuntime.InvokeVoidAsync("renderChart", "solarChart", "line", new {
+                labels = labels,
+                datasets = new[] {
+                    new { label = "Solar Capability (MW)", data = solarData, borderColor = "#00ffff", borderWidth = 1.5, pointRadius = 0, tension = 0.2, fill = true, backgroundColor = "rgba(0, 255, 255, 0.1)" }
+                }
+            }, new {
+                plugins = new { legend = new { display = false } },
+                scales = new { y = new { min = 158, max = 163, grid = new { color = "#1a2f4c" } }, x = new { grid = new { display = false } } }
+            });
+
+            // BESS Chart
+            await JSRuntime.InvokeVoidAsync("renderChart", "bessChart", "line", new {
+                labels = labels,
+                datasets = new[] {
+                    new { label = "BESS Active Power Meas (MW)", data = Enumerable.Range(0, 50).Select(i => Math.Sin(i * 0.1) * 20).ToArray(), borderColor = "#0055ff", borderWidth = 2, pointRadius = 0, tension = 0.4, yAxisID = "y" },
+                    new { label = "BESS Reactive Power Meas (MVAr)", data = Enumerable.Range(0, 50).Select(i => Math.Cos(i * 0.1) * 10).ToArray(), borderColor = "#00ffff", borderWidth = 2, pointRadius = 0, tension = 0.4, yAxisID = "y1" }
+                }
+            }, new {
+                plugins = new { legend = new { position = "bottom", labels = new { boxWidth = 10 } } },
+                scales = new { 
+                    y = new { type = "linear", display = true, position = "left", min = -75, max = 75, grid = new { color = "#1a2f4c" } },
+                    y1 = new { type = "linear", display = true, position = "right", min = -75, max = 75, grid = new { drawOnChartArea = false } },
+                    x = new { grid = new { display = false } }
+                }
+            });
+        }
+    }
+}
